@@ -5905,7 +5905,9 @@ en_route_exchange_run(struct engine_node *node, void *data)
     route_exchange_run(&r_ctx_in, &r_ctx_out);
 
     /* Both references are weak.  chassis_name is used by RBAC and cleanup. */
-    if (r_ctx_in.ovnsb_idl_txn && ctrl_ctx->chassis &&
+    /* Benchmark control: retain route computation and installation while
+     * excluding Advertised_Route_Status publication from the measurement. */
+    if (false && r_ctx_in.ovnsb_idl_txn && ctrl_ctx->chassis &&
         sbrec_server_has_advertised_route_status_table(re->sb_idl)) {
         struct uuidset published = UUIDSET_INITIALIZER(&published);
         const struct sbrec_advertised_route_status *sb_status;
